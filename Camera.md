@@ -34,6 +34,6 @@ Asuna supports following camera models.
 | cx | float | optical center in x axis |
 | yc | float | optical center in y axis |
 
-In fact, `fx,fy,cx,cy` is equivalent with opencv camera intrinsic matrix K.
+In fact, `fx,fy,cx,cy` is equivalent with opencv camera intrinsic matrix K. Note that though loader is ok to load opencv camera json element, it is not supported by the ray tracing pipeline of Asuna now, which corresponds to the ray generation process in `src/shaders/raytrace.projective.rgen`.
 
 This page is still in progress.
