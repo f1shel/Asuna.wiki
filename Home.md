@@ -6,11 +6,11 @@ This wiki documents the usage, file format, and internal design of the Asuna ren
 
 For the use of scene description file, please refer to xxx.
 
-* Scene
-* State
-* Camera
-* Light
-* Mesh
-* Material
-* Instance
-* Shot
+* [Scene](https://github.com/f1shel/Asuna/wiki/Scene)
+* [State](https://github.com/f1shel/Asuna/wiki/State)
+* [Camera](https://github.com/f1shel/Asuna/wiki/Camera)
+* [Light](https://github.com/f1shel/Asuna/wiki/Light)
+* [Mesh](https://github.com/f1shel/Asuna/wiki/Mesh)
+* [Material](https://github.com/f1shel/Asuna/wiki/Material)
+* [Instance](https://github.com/f1shel/Asuna/wiki/Instance)
+* [Shot](https://github.com/f1shel/Asuna/wiki/Shot)
