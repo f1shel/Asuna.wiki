@@ -1,7 +1,5 @@
 A mesh describes the graphics primitives. Up to now, Asuna supports only `.obj` mesh file and will convert all the facets to triangles.
 
-# Perspective Camera
-
 |  key   | type  | description |
 |  ----  | ----  | ----  |
 | name | string | brief alias of the mesh to be loaded |
