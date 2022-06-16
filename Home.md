@@ -74,3 +74,10 @@ The use of textures, materials and meshes is in declaration-reference manner. Fo
     ]
 ```
 where texture "cloth" is referenced by material "cloth", mesh "cloth3" and material "cloth" are referenced by instances[0].
+
+# How to
+
+## How to build?
+## How to run?
+## How to add material model?
+## How to add camera model?
