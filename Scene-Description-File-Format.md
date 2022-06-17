@@ -18,16 +18,16 @@ Scene is described by a json file in Asuna. A skeleton of typical scene descript
 
 Generally speaking, scene description file is composed of 7 parts:
 
-* `state`: settings for path integrator and post processor. **This part is required for the scene file.**
-* `camera`: settings for camera used in the scene. Up to now, Asuna supports only one camera per scene. **This part is required for the scene file.**
-* :heavy_plus_sign:`lights`: all the lights in the scene. *This part is optional.*
-* :heavy_plus_sign:`materials`: all the materials in the scene. *This part is optional.*
-* :heavy_plus_sign:`textures`: all the textures in the scene. *This part is optional.*
-* `meshes`: all the meshes in the scene. **This part is required for the scene file.**
-* `instances`: all the instances in the scene. A instance is composed of a `mesh`, a `material` and a transformation used for that mesh. **This part is required for the scene file.**
-* :heavy_plus_sign:`shots`: shot is used to describe the pose or extrinsic parameter of the camera and the `state` used for that pose. A scene can have multiple shots, so you can render multi view images. *This part is optional.*
+* [state][section_state]: settings for path integrator and post processor. **This part is required for the scene file.**
+* [camera][section_camera]: settings for camera used in the scene. Up to now, Asuna supports only one camera per scene. **This part is required for the scene file.**
+* :heavy_plus_sign:[lights][section_light]: all the lights in the scene. *This part is optional.*
+* :heavy_plus_sign:[materials][section_material]: all the materials in the scene. *This part is optional.*
+* :heavy_plus_sign:[textures][section_texture]: all the textures in the scene. *This part is optional.*
+* [meshes][section_mesh]: all the meshes in the scene. **This part is required for the scene file.**
+* [instances][section_instance]: all the instances in the scene. A instance is composed of a `mesh`, a `material` and a transformation used for that mesh. **This part is required for the scene file.**
+* :heavy_plus_sign:[shots][section_shot]: shot is used to describe the pose or extrinsic parameter of the camera and the `state` used for that pose. A scene can have multiple shots, so you can render multi view images. *This part is optional.*
 
-Example scene description files can be found in [Cornell Box](https://github.com/f1shel/Asuna/wiki/Example:-Cornell-Box) and [Asuna-Scenes](https://github.com/f1shel/Asuna-scenes).
+Example scene description files can be found in [Cornell Box][Cornell_Box] and [Asuna-Scenes][Asuna_Scenes].
 
 For more details of forementioned parts, please refer to their corresponding sections in this page.
 
@@ -167,7 +167,7 @@ Note that Asuna loads mesh as an array of triangle facets. Say the mesh has # of
 
 ## Environment Light
 
-Please refer to envmap section.
+Please refer to [envmap][section_envmap].
 
 # Envmap
 
@@ -177,9 +177,9 @@ A envmap describe the surrounding environment light by an image which is typical
 |  ----  | ----  | ----  |
 | path | string | absolute/relative path to environment map. |
 
-To change envmap intensity, or to rotate envmap, please refer to `State`.
+To change envmap intensity, or to rotate envmap, please refer to [state][section_state] section.
 
-Envmap will be later merged into `Light`.
+Envmap will be later merged into `light`.
 
 # Material
 
@@ -247,3 +247,15 @@ Asuna supports following simple transformations:
 TBD
 
 This page is still in progress.
+
+  [section_envmap]: https://github.com/f1shel/Asuna/wiki/Scene-Description-File-Format#envmap
+  [section_state]: https://github.com/f1shel/Asuna/wiki/Scene-Description-File-Format#state
+  [section_light]: https://github.com/f1shel/Asuna/wiki/Scene-Description-File-Format#light
+  [section_texture]: https://github.com/f1shel/Asuna/wiki/Scene-Description-File-Format#texture
+  [section_mesh]: https://github.com/f1shel/Asuna/wiki/Scene-Description-File-Format#mesh
+  [section_instance]: https://github.com/f1shel/Asuna/wiki/Scene-Description-File-Format#instance
+  [section_shot]: https://github.com/f1shel/Asuna/wiki/Scene-Description-File-Format#shot
+  [section_material]: https://github.com/f1shel/Asuna/wiki/Scene-Description-File-Format#material
+  [section_camera]: https://github.com/f1shel/Asuna/wiki/Scene-Description-File-Format#camera
+  [Asuna_Scenes]: https://github.com/f1shel/Asuna-scenes
+  [Cornell_Box]: https://github.com/f1shel/Asuna/wiki/Example:-Cornell-Box
