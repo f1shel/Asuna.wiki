@@ -44,7 +44,38 @@ where texture "cloth" is referenced by material "cloth", mesh "cloth3" and mater
 
 # State
 
-TBD
+State describes Asune inner ray tracing and post processing pipelines.
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| path_tracing | json | settings of ray tracing pipeline |
+| post_processing| json | settings of post processing pipeline |
+
+## path_tracing
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| :heavy_plus_sign:spp | integer | samples per pixel (default 1) |
+| :heavy_plus_sign:max_path_depth| integer | maximal number of ray bounces (default 3) |
+| :heavy_plus_sign:use_face_normal | bool | use facet normal as shading normal (default false) |
+| :heavy_plus_sign:ignore_emissive | bool | ignore emissve brdf radiance (default false) |
+| :heavy_plus_sign:background_color | float3 | background color (default false) |
+| :heavy_plus_sign:envmap_intensity | float | scale of environment light (default 1) |
+
+Note that spp is only valid in offline rendering. In online rendering with GUI, spp is forced to be 1 and procedural rendering will never be stopped until user quits window.
+
+## post_processing
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| tone_mapping | string | type of tone mapper|
+
+Available tone mappers are:
+
+```cpp
+"none", "gamma", "reinhard", "Aces",
+        "filmic", "pbrt", "custom"
+```
 
 # Camera
 
@@ -195,7 +226,7 @@ Asuna supports following materials.
 | type | string | must be "brdf_lambertian" |
 | :heavy_plus_sign:diffuse_reflectance | float3 | diffuse albedo color (default [0,0,0]) |
 | :heavy_plus_sign:diffuse_texture  | string | name of reference diffuse texture (default NONE) |
-| :heavy_plus_sign:normal_texture | string | name of normal diffuse texture (default NONE) |
+| :heavy_plus_sign:normal_texture | string | name of reference normal texture (default NONE) |
 
 ## Physically Based Metalness Roughness BRDF 
 ![image](https://user-images.githubusercontent.com/83902932/174227371-d9716014-5c84-493a-b803-bc1205083ba7.png)
@@ -206,7 +237,7 @@ Asuna supports following materials.
 | type | string | must be "brdf_pbr_metalness_roughness" |
 | :heavy_plus_sign:diffuse_reflectance | float3 | diffuse albedo color (default [0,0,0]) |
 | :heavy_plus_sign:diffuse_texture  | string | name of reference diffuse texture (default NONE) |
-| :heavy_plus_sign:normal_texture | string | name of normal diffuse texture (default NONE) |
+| :heavy_plus_sign:normal_texture | string | name of reference normal texture (default NONE) |
 | :heavy_plus_sign:metalness | float| metalness (default 0) |
 | :heavy_plus_sign:metalness_texture | string | name of metalness texture (default NONE) |
 | :heavy_plus_sign:roughness | float| roughness (default 0) |
@@ -255,7 +286,7 @@ Note that:
 | type | string | must be "brdf_plastic" |
 | :heavy_plus_sign:diffuse_reflectance | float3 | diffuse albedo color (default [0,0,0]) |
 | :heavy_plus_sign:diffuse_texture  | string | name of reference diffuse texture (default NONE) |
-| :heavy_plus_sign:normal_texture | string | name of normal diffuse texture (default NONE) |
+| :heavy_plus_sign:normal_texture | string | name of reference normal texture (default NONE) |
 | :heavy_plus_sign:ior | float | index of refraction (default 1.5) |
 
 ## Rough Plastic BRDF 
@@ -278,7 +309,7 @@ Note that:
 | type | string | must be "brdf_mirror" |
 | :heavy_plus_sign:diffuse_reflectance | float3 | diffuse albedo color (default [0,0,0]) |
 | :heavy_plus_sign:diffuse_texture  | string | name of reference diffuse texture (default NONE) |
-| :heavy_plus_sign:normal_texture | string | name of normal diffuse texture (default NONE) |
+| :heavy_plus_sign:normal_texture | string | name of reference normal texture (default NONE) |
 
 ## Conductor BRDF
 ![image](https://user-images.githubusercontent.com/83902932/174229674-1c99ac2c-6a62-40fb-88f2-028ddb8aad78.png)
@@ -288,7 +319,7 @@ Note that:
 | type | string | must be "brdf_conductor" |
 | :heavy_plus_sign:diffuse_reflectance | float3 | diffuse albedo color (default [0,0,0]) |
 | :heavy_plus_sign:diffuse_texture  | string | name of reference diffuse texture (default NONE) |
-| :heavy_plus_sign:normal_texture | string | name of normal diffuse texture (default NONE) |
+| :heavy_plus_sign:normal_texture | string | name of reference normal texture (default NONE) |
 | :heavy_plus_sign:material | string | name of conductor (default "Cu") |
 
 Available material names are:
@@ -306,7 +337,7 @@ Available material names are:
 |  key   | type  | description |
 |  ----  | ----  | ----  |
 | type | string | must be "brdf_dielectric" |
-| :heavy_plus_sign:normal_texture | string | name of normal diffuse texture (default NONE) |
+| :heavy_plus_sign:normal_texture | string | name of reference normal texture (default NONE) |
 | :heavy_plus_sign:ior | float | index of refraction (default 1.5) |
 
 # Instance
