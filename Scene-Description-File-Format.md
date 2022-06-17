@@ -187,7 +187,8 @@ A material describes how ray behaves when bouncing at surface.
 
 Asuna supports following materials.
 
-## Lambertian BRDF
+## Lambertian BRDF 
+![image](https://user-images.githubusercontent.com/83902932/174227371-d9716014-5c84-493a-b803-bc1205083ba7.png)
 
 |  key   | type  | description |
 |  ----  | ----  | ----  |
@@ -195,6 +196,118 @@ Asuna supports following materials.
 | :heavy_plus_sign:diffuse_reflectance | float3 | diffuse albedo color (default [0,0,0]) |
 | :heavy_plus_sign:diffuse_texture  | string | name of reference diffuse texture (default NONE) |
 | :heavy_plus_sign:normal_texture | string | name of normal diffuse texture (default NONE) |
+
+## Physically Based Metalness Roughness BRDF 
+![image](https://user-images.githubusercontent.com/83902932/174227371-d9716014-5c84-493a-b803-bc1205083ba7.png)
+![image](https://user-images.githubusercontent.com/83902932/174228132-d8a3bb20-1bf0-4300-8965-148bc2c286df.png)
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "brdf_pbr_metalness_roughness" |
+| :heavy_plus_sign:diffuse_reflectance | float3 | diffuse albedo color (default [0,0,0]) |
+| :heavy_plus_sign:diffuse_texture  | string | name of reference diffuse texture (default NONE) |
+| :heavy_plus_sign:normal_texture | string | name of normal diffuse texture (default NONE) |
+| :heavy_plus_sign:metalness | float| metalness (default 0) |
+| :heavy_plus_sign:metalness_texture | string | name of metalness texture (default NONE) |
+| :heavy_plus_sign:roughness | float| roughness (default 0) |
+| :heavy_plus_sign:roughness_texture | string | name of roughness texture (default NONE) |
+| :heavy_plus_sign:ior | float | index of refraction (default 1.5) |
+
+## Emissive BRDF 
+![图片1](https://user-images.githubusercontent.com/83902932/174228988-127d2e85-dbfb-457d-a3a7-e9166d7a697e.png)
+
+Note that ray will terminate after hitting this BRDF.
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "brdf_emissive" |
+| :heavy_plus_sign:radiance | float3 | emissive radiance (default [0,0,0]) |
+| :heavy_plus_sign:radiance_factor | float3 | multiply factor (default [1,1,1]) |
+| :heavy_plus_sign:radiance_texture  | string | name of reference radiance texture (default NONE) |
+
+## Kang SIGGRAPH18 BRDF 
+![image](https://user-images.githubusercontent.com/83902932/174227371-d9716014-5c84-493a-b803-bc1205083ba7.png)
+![image](https://user-images.githubusercontent.com/83902932/174228132-d8a3bb20-1bf0-4300-8965-148bc2c286df.png)
+
+This material implements BRDF mentioned in [Efficient reflectance capture using an autoencoder](https://doi.org/10.1145/3197517.3201279).
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "brdf_kang18" |
+| diffuse_texture  | string | name of reference diffuse texture |
+| specular_texture  | string | name of reference specular texture |
+| normal_texture | string | name of reference normal texture |
+| tangent_texture | string | name of reference tagent texture |
+| alpha_texture | string | name of reference alpha texture |
+| :heavy_plus_sign:ior | float | index of refraction (default 1.5) |
+
+Note that:
+
+* Normal and tangent are in object space, while other BRDF usually uses normal map in tangent space.
+* Red and green channel of alpha texture is used as anisotropic alpha.
+* Alpha texture is different with roughness texture as alpha=roughness*roughness.
+
+## Plastic BRDF 
+![image](https://user-images.githubusercontent.com/83902932/174229260-8664370f-6046-4e50-b9df-b79653376df7.png)
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "brdf_plastic" |
+| :heavy_plus_sign:diffuse_reflectance | float3 | diffuse albedo color (default [0,0,0]) |
+| :heavy_plus_sign:diffuse_texture  | string | name of reference diffuse texture (default NONE) |
+| :heavy_plus_sign:normal_texture | string | name of normal diffuse texture (default NONE) |
+| :heavy_plus_sign:ior | float | index of refraction (default 1.5) |
+
+## Rough Plastic BRDF 
+![image](https://user-images.githubusercontent.com/83902932/174229385-0536d2e1-0a93-4537-b5bc-9cea641a4082.png)
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "brdf_rough_plastic" |
+| :heavy_plus_sign:diffuse_reflectance | float3 | diffuse albedo color (default [0,0,0]) |
+| :heavy_plus_sign:diffuse_texture  | string | name of reference diffuse texture (default NONE) |
+| :heavy_plus_sign:alpha | float2 | anisotropic alpha (default [0,0]) |
+| :heavy_plus_sign:alpha_texture  | string | name of reference alpha texture (default NONE) |
+| :heavy_plus_sign:ior | float | index of refraction (default 1.5) |
+
+## Mirror BRDF
+![image](https://user-images.githubusercontent.com/83902932/174229674-1c99ac2c-6a62-40fb-88f2-028ddb8aad78.png)
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "brdf_mirror" |
+| :heavy_plus_sign:diffuse_reflectance | float3 | diffuse albedo color (default [0,0,0]) |
+| :heavy_plus_sign:diffuse_texture  | string | name of reference diffuse texture (default NONE) |
+| :heavy_plus_sign:normal_texture | string | name of normal diffuse texture (default NONE) |
+
+## Conductor BRDF
+![image](https://user-images.githubusercontent.com/83902932/174229674-1c99ac2c-6a62-40fb-88f2-028ddb8aad78.png)
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "brdf_conductor" |
+| :heavy_plus_sign:diffuse_reflectance | float3 | diffuse albedo color (default [0,0,0]) |
+| :heavy_plus_sign:diffuse_texture  | string | name of reference diffuse texture (default NONE) |
+| :heavy_plus_sign:normal_texture | string | name of normal diffuse texture (default NONE) |
+| :heavy_plus_sign:material | string | name of conductor (default "Cu") |
+
+Available material names are:
+
+```cpp
+"a-C", "Ag", "Al", "AlAs", "AlSb", "Au", "Be", "Cr", "CsI", "Cu", "Cu2O", "CuO",
+    "d-C", "Hg", "HgTe", "Ir", "K", "Li", "MgO", "Mo", "Na", "Nb", "Ni", "Rh",
+    "Se-e", "Se", "SiC", "SnTe", "Ta", "Te-e", "Te", "ThF4", "TiC", "TiN",
+    "TiO2-e", "TiO2", "VC", "VN", "V", "W"
+```
+
+## Dielectric BSDF
+![image](https://user-images.githubusercontent.com/83902932/174229507-fc27e56c-2199-4618-a093-963ece5ca67c.png)
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "brdf_dielectric" |
+| :heavy_plus_sign:normal_texture | string | name of normal diffuse texture (default NONE) |
+| :heavy_plus_sign:ior | float | index of refraction (default 1.5) |
 
 # Instance
 
