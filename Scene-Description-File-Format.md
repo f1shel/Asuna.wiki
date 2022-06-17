@@ -133,17 +133,37 @@ Asuna supports following light models.
 |  ----  | ----  | ----  |
 | type | string | must be "triangle" |
 | radiance | float3 | radiance of light |
-| position| float3 | original position of triangle |
-| v1 | float3 | adjacent point of triangle origin |
-| v2 | float3 | adjacent point of triangle origin |
+| position| float3 | one of the vertices of a triangle |
+| v1 | float3 | one of the vertices of a triangle |
+| v2 | float3 | one of the vertices of a triangle |
 
 ## Rectangle Light
 
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "rect" |
+| radiance | float3 | radiance of light |
+| position| float3 | one of the vertices of a rectangle |
+| v1 | float3 | adjacent point of the rectangle origin |
+| v2 | float3 | adjacent point of rectangle origin |
+
 ## Mesh Light
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "mesh" |
+| radiance | float3 | radiance of light |
+| path | string | absolute/relative path to the mesh |
+
+Note that Asuna loads mesh as an array of triangle facets. Say the mesh has # of triangle facets, then Asuna will create # triangle light instances.
 
 ## Directional Light
 
-
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "distant" |
+| radiance | float3 | radiance of light |
+| direction| float3 | direction of light |
 
 ## Environment Light
 
