@@ -1,21 +1,22 @@
 # Scene description file
 
-Scene is described by a json file in Asuna. A typical scene description json is shown as below:
+Scene is described by a json file in Asuna. A skeleton of typical scene description file is shown as below:
 
 ```json
 {
-  "state": { ... },
-  "camera": { ... },
-  "lights": [ ... ],
-  "textures": [ ... ],
-  "materials": [ ... ],
-  "meshes": [ ... ],
-  "instances": [ ... ],
-  "shots": [ ... ]
+  "state": { },
+  "camera": { },
+  "lights": [ ],
+  "envmap": { },
+  "textures": [ ],
+  "materials": [ ],
+  "meshes": [ ],
+  "instances": [ ],
+  "shots": [ ]
 }
 ```
 
-Scene description file is typically composed of 7 parts:
+Generally speaking, scene description file is composed of 7 parts:
 
 * `state`: settings for path integrator and post processor. **This part is required for the scene file.**
 * `camera`: settings for camera used in the scene. Up to now, Asuna supports only one camera per scene. **This part is required for the scene file.**
@@ -26,22 +27,13 @@ Scene description file is typically composed of 7 parts:
 * `instances`: all the instances in the scene. A instance is composed of a `mesh`, a `material` and a transformation used for that mesh. **This part is required for the scene file.**
 * :heavy_plus_sign:`shots`: shot is used to describe the pose or extrinsic parameter of the camera and the `state` used for that pose. A scene can have multiple shots, so you can render multi view images. *This part is optional.*
 
-Example scene file can be found in [Cornell Box](https://github.com/f1shel/Asuna/wiki/Example:-Cornell-Box) and [Asuna-Scenes](https://github.com/f1shel/Asuna-scenes).
+Example scene description files can be found in [Cornell Box](https://github.com/f1shel/Asuna/wiki/Example:-Cornell-Box) and [Asuna-Scenes](https://github.com/f1shel/Asuna-scenes).
 
-For more details of forementioned 8 parts, please refer to their corresponding pages.
-
-* [State](https://github.com/f1shel/Asuna/wiki/State)
-* [Camera](https://github.com/f1shel/Asuna/wiki/Camera)
-* [Light](https://github.com/f1shel/Asuna/wiki/Light)
-* [Texture](https://github.com/f1shel/Asuna/wiki/Texture)
-* [Mesh](https://github.com/f1shel/Asuna/wiki/Mesh)
-* [Material](https://github.com/f1shel/Asuna/wiki/Material)
-* [Instance](https://github.com/f1shel/Asuna/wiki/Instance)
-* [Shot](https://github.com/f1shel/Asuna/wiki/Shot)
+For more details of forementioned parts, please refer to their corresponding sections in this page.
 
 # Declaration-Reference
 
-The use of textures, materials and meshes is in declaration-reference manner. For example, if you want to create a material which uses texture A as normal map, you should first do declaration: put A in textures part of scene description file; In addition, if you want to create an instance that uses mesh B and material C, you should put B in meshes part and C in materials part. A example declaration-reference procedure is shown below:
+The use of textures, materials and meshes is in declaration-reference manner. That is, if you want to create a material which uses texture A as normal map, you should first do declaration: put A in textures part of scene description file. Another case: if you want to create an instance that uses mesh B and material C, you should put B in meshes part and C in materials part. A example declaration-reference procedure is shown below:
 ```json
     "textures": [{ "name": "cloth", "path": "textures/Clothes_emissive.png" }],
     "materials": [{ "name": "cloth", "type": "brdf_emissive", "radiance_texture": "cloth"}],
@@ -60,14 +52,20 @@ A camera model describes how ray passes through lens, hits the film plane and fo
 
 ```json
 {
-  "type": ...,
-  "film": {
-    "resolution": [800, 600]
-  },
-  ...
+  "type": "perspective",
+  "film": { "resolution": [800, 600] },
+  "fov": 22.5
 }
 ```
-`type` specifies which camera model Asuna will use. `film` specifies the properties of film plane. Up to now, it only has `resolution` which describes the size of output image in `[width, height]` manner. Following these 2 parts is the camera-model-specific data.
+`type` specifies which camera model Asuna will use.
+
+## Film
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| resolution | float2 | width and height of rendered image |
+
+`film` specifies the properties of film plane. Up to now, it only has `resolution` which describes the size of output image in `[width, height]` manner. Following `film` and `type` is the camera-model-specific data.
 
 Asuna supports following camera models.
 
@@ -77,7 +75,7 @@ Asuna supports following camera models.
 |  ----  | ----  | ----  |
 | type | string | must be "perspective" |
 | film | json |  |
-| fov  | float | a postive float number in [0, 180) |
+| fov  | float | field of view |
 | :heavy_plus_sign:aperture | float | radius of camera aperture (default 0.0)|
 | :heavy_plus_sign:focal_distance | float | distance of focal length (default 0.1) |
 
@@ -119,7 +117,37 @@ A mesh describes the graphics primitives. Up to now, Asuna supports only `.obj` 
 
 # Light
 
-TBD
+A light describes the objects that will actively send out emittance and will not bounce rays in the scene.
+
+The design of light is quite complex in Asuna (maybe I will simplify it later):
+
+* For light that has no detection of ray collision (e.g. point light, directional light, spot light), Asuna will only create gpu data `src/shared/light.h` for that light to make it accessible to ray tracing shaders.
+
+* For light that need to do detection of ray collision (e.g. rectangle light, triangle light, mesh light), Asuna will not only create gpu data `src/shared/light.h` but also automatically create a mesh/an instance for that light in the same time, so that these lights can be hit in the ray tracing pipeline. The lightId of all the light instances is non-negative number. The material applied to light instance is brdf_lambertian. So, you can find procedure of ray hitting light in `src/shaders/bxdf/raytrace.brdf_lambertian.rchit`.
+
+Asuna supports following light models.
+
+## Triangle Light
+
+|  key   | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "triangle" |
+| radiance | float3 | radiance of light |
+| position| float3 | original position of triangle |
+| v1 | float3 | adjacent point of triangle origin |
+| v2 | float3 | adjacent point of triangle origin |
+
+## Rectangle Light
+
+## Mesh Light
+
+## Directional Light
+
+
+
+## Environment Light
+
+Please refer to envmap section.
 
 # Envmap
 
@@ -173,7 +201,9 @@ If you want the instance have transformation, you can specify `toworld`. It is a
 ]
 ```
 
-Every simple transformation requires two keys
+## Simple Transformation
+
+Every simple transformation requires two keys:
 
 |  key | type  | description |
 |  ----  | ----  | ----  |
