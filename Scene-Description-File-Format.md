@@ -388,7 +388,48 @@ Asuna supports following simple transformations:
 
 # Shot
 
-TBD
+A shot describes how to place the camera and what the [state][section_state] is when rendering image use that camera pose. If there is no shot in the scene description file, Asuna will automatically fit the camera to the scene size, and use forementioned global state.
+
+A shot is composed of camera pose and state.
+```json
+{
+  "type": "lookat",
+  "eye": [0, 1, 6.8],
+  "lookat": [0, 1, 0],
+  "up": [0, 1, 0],
+  "state": {
+    "path_tracing": { "spp": 1024 }
+  }
+}
+```
+
+## Camera Pose
+
+Asuna supports 2 ways to specify camera pose.
+
+### lookat
+
+|  key | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "lookat" |
+| eye | float3 | camera position |
+| lookat | float3 | point of interest |
+| up | float3 | world up vector |
+
+### opencv
+
+|  key | type  | description |
+|  ----  | ----  | ----  |
+| type | string | must be "opencv" |
+| matrix | float16 | camera extrinsic matrix |
+
+Note that this is still not supported up to now.
+
+## State
+
+If a shot does not explicitly specify state, it will defaultly use global state.
+
+To specify state, please refer to [state][section_state] section.
 
 This page is still in progress.
 
