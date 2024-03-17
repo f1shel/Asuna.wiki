@@ -18,25 +18,45 @@ $ make # or build in IDE on windows
 
 The binary file is placed in the `Asuna/bin_x64` folder.
 
-# Docker
+# Render on Headless Server with Docker
 
-One can compile Asuna in the docker. The Dockerfile is placed in `Asuna/docker` and you can build image with following command:
+One can compile Asuna in the docker, and the docker can be deployed on a headless server. The Dockerfile is placed in `Asuna/docker` and you can build image with following command:
 
 ```bash
 $ cd Asuna/docker
 $ docker build --pull --tag "asuna:latest" --file Dockerfile .
 ```
 
-To start image you can type:
+Note that `nvidia-container-toolkit` is required for accessing GPU in the docker. To start image you can type:
 
 ```bash
-docker run --rm -it \
+docker run -it \
     --runtime=nvidia \
+    --gpus all \
     -e NVIDIA_DRIVER_CAPABILITIES=all \
+    -v /usr/share/nvidia:/usr/share/nvidia \
     asuna:latest /bin/bash
 ```
 
-Note that `nvidia-container-toolkit` is required for accessing GPU in the docker.
+Note that CUDA(11.6 and 11.8 tested) and OptiX(7.4 and 7.5 tested) is needed and you should **download them manually**. You can check with `nvcc --version` to see if CUDA is configured properly. After OptiX is installed, please set the `OPTIX7_LOCATION` environment variable which is requied by CMake.
+```bash
+export PATH=/usr/local/cuda-11.6/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/cuda-11.6/lib64:$LD_LIBRARY_PATH
+export OPTIX7_LOCATION=/root/NVIDIA-OptiX-SDK-7.4.0-linux64-x86_64/
+```
+
+Note that option `-v /usr/share/nvidia:/usr/share/nvidia` is mandatory for properly using OptiX Denoiser in the docker (see the issue [here](https://github.com/mitsuba-renderer/mitsuba3/issues/1019)).
+
+Since Asuna depends on GLFW, You also need a X server to run it on a headless machine. Install xvfb, launch it(you propobably need a tmux or screen to keep it running in the background) and create a virtual framebuffer:
+```bash
+apt install xvfb
+export DISPLAY=:99
+Xvfb $DISPLAY -screen 0 1024x768x16
+```
+Now just run the compiled executable binary.
+
+> I test headless rendering on a 8xRTX4090 Ubuntu server. I would like to discuss a bug here: the program will recoganize 16 GPUs (more than actual number) and fail to initailize CUDA defaultly. After some debugging I find that only part of them is valid. You may specify the valid GPU by CUDA_VISIBLE_DEVICES or --gpu_id xxx. And the tricky thing here is the gpu id could be arbitrary value. For example, I have 8 GPUs on the server, 16 GPUs recoganized by the program, but only id 3 and 11 is valid.
+
 
 # Usage
 
